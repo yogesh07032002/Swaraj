@@ -20,6 +20,8 @@ import InstallationServices from "./pages/InstallationServices";
 import TurnKey from "./pages/TurnKey";
 import B2B from "./pages/B2B";
 import B2C from "./pages/B2C";
+import ProductDetailPage from "./components/Products/ProductDetailPage";
+import { ALL_PRODUCTS } from "./data/products";
 
 
 function App() {
@@ -46,6 +48,13 @@ function App() {
           <Route path="/turnkey-solutions" element={<TurnKey />} />
           <Route path="/b2b-solutions" element={<B2B />} />
           <Route path="/b2c-solutions" element={<B2C />} />
+          {ALL_PRODUCTS.map((product) => (
+            <Route
+              key={product.slug}
+              path={product.path}
+              element={<ProductDetailPage product={product} />}
+            />
+          ))}
         </Routes>
       </main>
 
