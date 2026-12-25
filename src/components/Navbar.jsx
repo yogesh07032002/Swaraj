@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { PRODUCT_CATEGORIES } from "../data/products";
 
 import {
   FaPhoneAlt,
@@ -11,14 +13,88 @@ import {
   FaMapMarkerAlt,
 } from "react-icons/fa";
 
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
 
 const Header = () => {
   const location = useLocation();
+  const prefersReduced = useReducedMotion();
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [serviceOpen, setServiceOpen] = useState(false);
+  const [productsOpenPath, setProductsOpenPath] = useState(null);
+  const productsOpen = productsOpenPath === location.pathname;
+  const setProductsOpen = (value) => {
+    setProductsOpenPath((prev) => {
+      const current = prev === location.pathname;
+      const next = typeof value === "function" ? value(current) : value;
+      return next ? location.pathname : null;
+    });
+  };
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [mobileProductCat, setMobileProductCat] = useState(
+    PRODUCT_CATEGORIES[0].id
+  );
+
+  const productsMenuRef = useRef(null);
+  const productsTriggerRef = useRef(null);
+  const hoverCloseTimer = useRef(null);
+
+  const clearHoverTimer = () => {
+    if (hoverCloseTimer.current) {
+      clearTimeout(hoverCloseTimer.current);
+      hoverCloseTimer.current = null;
+    }
+  };
+
+  const openProductsDesktop = () => {
+    clearHoverTimer();
+    setProductsOpenPath(location.pathname);
+  };
+
+  const scheduleCloseProductsDesktop = () => {
+    clearHoverTimer();
+    hoverCloseTimer.current = setTimeout(() => {
+      setProductsOpenPath(null);
+    }, 160);
+  };
+
+  // ================= OUTSIDE CLICK & ESCAPE FOR PRODUCTS MEGA MENU =================
+  useEffect(() => {
+    if (!productsOpen) return;
+
+    const handleClickOutside = (e) => {
+      if (
+        productsMenuRef.current &&
+        !productsMenuRef.current.contains(e.target) &&
+        productsTriggerRef.current &&
+        !productsTriggerRef.current.contains(e.target)
+      ) {
+        setProductsOpenPath(null);
+      }
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setProductsOpenPath(null);
+        productsTriggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [productsOpen]);
+
+  useEffect(() => () => clearHoverTimer(), []);
+
+  // ================= ACTIVE PRODUCTS ROUTE =================
+  const isProductsActive = () => {
+    return location.pathname.startsWith("/products/");
+  };
 
   // ================= SCROLL =================
   useEffect(() => {
@@ -73,12 +149,47 @@ const Header = () => {
   const closeMobileMenu = () => {
     setMenuOpen(false);
     setServiceOpen(false);
+    setMobileProductsOpen(false);
+    setProductsOpen(false);
+  };
+
+  const handleProductsTriggerKeyDown = (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setProductsOpen((prev) => !prev);
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setProductsOpen(true);
+      requestAnimationFrame(() => {
+        const firstLink = productsMenuRef.current?.querySelector("a");
+        firstLink?.focus();
+      });
+    } else if (e.key === "Escape") {
+      setProductsOpen(false);
+    }
+  };
+
+  const handleMegaMenuKeyDown = (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      const links = Array.from(
+        productsMenuRef.current?.querySelectorAll("a") || []
+      );
+      if (!links.length) return;
+      const idx = links.indexOf(document.activeElement);
+      if (idx === -1) return;
+      e.preventDefault();
+      const nextIdx =
+        e.key === "ArrowDown"
+          ? (idx + 1) % links.length
+          : (idx - 1 + links.length) % links.length;
+      links[nextIdx]?.focus();
+    }
   };
 
   return (
     <header
       className={`fixed top-0 left-0 w-full z-50 text-white transition-all duration-500 ${
-        scrolled
+        scrolled || isProductsActive()
           ? "bg-[#262525]/95 backdrop-blur-md shadow-lg"
           : "bg-transparent"
       }`}
@@ -184,6 +295,7 @@ const Header = () => {
 
       <div
         className="
+          relative
           max-w-7xl
           mx-auto
           flex
@@ -232,7 +344,7 @@ const Header = () => {
             DESKTOP NAVIGATION
         ================================================== */}
 
-        <ul className="hidden lg:flex items-center gap-8 uppercase font-semibold tracking-wide text-[15px]">
+        <ul className="hidden lg:flex items-center gap-5 xl:gap-8 uppercase font-semibold tracking-wide text-[14px] xl:text-[15px] whitespace-nowrap">
           {/* HOME */}
           <li>
             <Link
@@ -411,6 +523,38 @@ const Header = () => {
             </div>
           </li>
 
+          {/* PRODUCTS MEGA DROPDOWN TRIGGER */}
+          <li
+            onMouseEnter={openProductsDesktop}
+            onMouseLeave={scheduleCloseProductsDesktop}
+          >
+            <button
+              ref={productsTriggerRef}
+              type="button"
+              onClick={() => setProductsOpen((prev) => !prev)}
+              onKeyDown={handleProductsTriggerKeyDown}
+              aria-expanded={productsOpen}
+              aria-haspopup="menu"
+              aria-controls="products-mega-menu"
+              className={`relative flex items-center gap-1 py-2 uppercase transition duration-300 cursor-pointer focus:outline-none focus-visible:text-[#EFA736] ${
+                isProductsActive() || productsOpen
+                  ? "text-[#EFA736]"
+                  : "hover:text-[#EFA736]"
+              }`}
+            >
+              Products
+              <ChevronDown
+                size={16}
+                className={`transition-transform duration-300 ${
+                  productsOpen ? "rotate-180" : ""
+                }`}
+              />
+              {isProductsActive() && (
+                <span className="absolute left-0 right-4 -bottom-1 h-[2px] bg-[#EFA736]" />
+              )}
+            </button>
+          </li>
+
           {/* GALLERY */}
           <li>
             <Link
@@ -476,6 +620,7 @@ const Header = () => {
 
             if (menuOpen) {
               setServiceOpen(false);
+              setMobileProductsOpen(false);
             }
           }}
           className="lg:hidden p-1"
@@ -483,6 +628,98 @@ const Header = () => {
         >
           {menuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
+
+        {/* =================================================
+            DESKTOP PRODUCTS 3-COLUMN MEGA DROPDOWN
+        ================================================== */}
+        <AnimatePresence>
+          {productsOpen && (
+            <motion.div
+              ref={productsMenuRef}
+              id="products-mega-menu"
+              role="menu"
+              aria-label="Products menu"
+              onMouseEnter={openProductsDesktop}
+              onMouseLeave={scheduleCloseProductsDesktop}
+              onKeyDown={handleMegaMenuKeyDown}
+              initial={
+                prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="hidden lg:block absolute left-1/2 -translate-x-1/2 top-full w-[min(calc(100%-2rem),1100px)] max-h-[calc(100vh-110px)] overflow-y-auto bg-white text-[#222] shadow-2xl rounded-b-lg border-t-2 border-[#EFA736] z-50"
+            >
+              <div className="grid grid-cols-3 divide-x divide-gray-100 p-6 xl:p-7">
+                {PRODUCT_CATEGORIES.map((category, colIdx) => (
+                  <motion.div
+                    key={category.id}
+                    initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.26,
+                      delay: colIdx * 0.05,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className={`group/col ${
+                      colIdx === 0
+                        ? "pr-6"
+                        : colIdx === 1
+                        ? "px-6"
+                        : "pl-6"
+                    }`}
+                  >
+                    {/* Compact Category Landscape Image (96-104px) */}
+                    <div className="h-[96px] xl:h-[104px] w-full overflow-hidden rounded-md bg-[#f5f0ea] mb-3.5">
+                      <img
+                        src={category.image}
+                        alt={category.imageAlt || category.name}
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/col:scale-[1.04]"
+                      />
+                    </div>
+
+                    <h3 className="text-[13px] font-bold uppercase tracking-wider text-[#262525] pb-2.5 mb-2 border-b border-gray-200 flex items-center justify-between">
+                      <span>{category.name}</span>
+                      <span className="text-[11px] font-semibold text-[#9c7646] bg-[#f8f4ef] px-2 py-0.5 rounded-sm tabular-nums">
+                        {category.products.length}
+                      </span>
+                    </h3>
+
+                    <ul className="space-y-0.5">
+                      {category.products.map((product) => {
+                        const active = isActive(product.path);
+                        return (
+                          <li key={product.slug}>
+                            <Link
+                              role="menuitem"
+                              to={product.path}
+                              onClick={() => setProductsOpen(false)}
+                              className={`group/item flex items-center justify-between gap-2 px-2.5 py-1.5 text-[13.5px] font-medium normal-case tracking-normal rounded-sm transition-all duration-200 ${
+                                active
+                                  ? "bg-[#EFA736] text-white"
+                                  : "text-[#333] hover:bg-[#f8f4ef] hover:text-[#9c7646] hover:translate-x-1"
+                              }`}
+                            >
+                              <span className="truncate">{product.name}</span>
+                              <ArrowRight
+                                size={13}
+                                className={`shrink-0 transition-all duration-200 ${
+                                  active
+                                    ? "opacity-100 text-white"
+                                    : "opacity-0 -translate-x-1 text-[#9c7646] group-hover/item:opacity-100 group-hover/item:translate-x-0"
+                                }`}
+                              />
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* =====================================================
@@ -681,6 +918,116 @@ const Header = () => {
                 </Link>
               </div>
             )}
+          </div>
+
+          {/* PRODUCTS MOBILE ACCORDION */}
+          <div className="border-b border-white/10">
+            <button
+              type="button"
+              onClick={() => setMobileProductsOpen((prev) => !prev)}
+              aria-expanded={mobileProductsOpen}
+              className={`w-full flex justify-between items-center px-6 py-4 text-lg ${
+                isProductsActive() ? "text-[#EFA736]" : ""
+              }`}
+            >
+              <span>Products</span>
+
+              <ChevronDown
+                size={20}
+                className={`transition-transform duration-300 ${
+                  mobileProductsOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            <AnimatePresence initial={false}>
+              {mobileProductsOpen && (
+                <motion.div
+                  initial={
+                    prefersReduced ? { opacity: 1 } : { opacity: 0, height: 0 }
+                  }
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={
+                    prefersReduced ? { opacity: 0 } : { opacity: 0, height: 0 }
+                  }
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="bg-[#1d1d1d] overflow-hidden"
+                >
+                  {PRODUCT_CATEGORIES.map((category) => {
+                    const catOpen = mobileProductCat === category.id;
+                    return (
+                      <div
+                        key={category.id}
+                        className="border-t border-white/10 first:border-t-0"
+                      >
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setMobileProductCat((prev) =>
+                              prev === category.id ? null : category.id
+                            )
+                          }
+                          aria-expanded={catOpen}
+                          className={`w-full flex justify-between items-center pl-8 pr-6 py-3 text-sm font-semibold uppercase tracking-wider ${
+                            catOpen ? "text-[#EFA736]" : "text-white/90"
+                          }`}
+                        >
+                          <span className="flex items-center gap-3">
+                            <img
+                              src={category.image}
+                              alt=""
+                              className="w-10 h-7 rounded-sm object-cover shrink-0 border border-white/15"
+                            />
+                            <span>{category.name}</span>
+                          </span>
+                          <ChevronDown
+                            size={16}
+                            className={`transition-transform duration-300 shrink-0 ${
+                              catOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+
+                        <AnimatePresence initial={false}>
+                          {catOpen && (
+                            <motion.div
+                              initial={
+                                prefersReduced
+                                  ? { opacity: 1 }
+                                  : { opacity: 0, height: 0 }
+                              }
+                              animate={{ opacity: 1, height: "auto" }}
+                              exit={
+                                prefersReduced
+                                  ? { opacity: 0 }
+                                  : { opacity: 0, height: 0 }
+                              }
+                              transition={{ duration: 0.24, ease: "easeOut" }}
+                              className="bg-[#171717] overflow-hidden"
+                            >
+                              {category.products.map((product) => (
+                                <Link
+                                  key={product.slug}
+                                  to={product.path}
+                                  onClick={closeMobileMenu}
+                                  className={`block py-3 pl-12 pr-6 border-t border-white/5 text-[15px] ${
+                                    isActive(product.path)
+                                      ? "text-[#EFA736] bg-white/5"
+                                      : "text-gray-300 hover:text-[#EFA736]"
+                                  }`}
+                                >
+                                  {product.name}
+                                </Link>
+                              ))}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  })}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* GALLERY */}

@@ -1,4 +1,8 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
+import { PRODUCT_CATEGORIES } from "../data/products";
 import {
   FaFacebookF,
   FaInstagram,
@@ -9,6 +13,10 @@ import {
 } from "react-icons/fa";
 
 export default function Footer() {
+  const prefersReduced = useReducedMotion();
+  const [openProductCat, setOpenProductCat] = useState(
+    PRODUCT_CATEGORIES[0].id
+  );
   return (
     <footer
       className="relative bg-cover bg-center"
@@ -50,7 +58,7 @@ export default function Footer() {
         <hr className="border-gray-700 my-10 lg:my-10" />
 
         {/* ================= GRID ================= */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
           {/* About */}
           <div>
             <h3 className="text-2xl font-bold mb-5">About</h3>
@@ -134,6 +142,80 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
+          </div>
+
+          {/* Products (Expandable Categories) */}
+          <div>
+            <h3 className="text-2xl font-bold mb-5">Products</h3>
+
+            <div className="space-y-2">
+              {PRODUCT_CATEGORIES.map((category) => {
+                const isOpen = openProductCat === category.id;
+                return (
+                  <div
+                    key={category.id}
+                    className="border-b border-white/15 pb-2 last:border-b-0"
+                  >
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenProductCat((prev) =>
+                          prev === category.id ? null : category.id
+                        )
+                      }
+                      aria-expanded={isOpen}
+                      className={`w-full flex items-center justify-between gap-2 py-1.5 text-left text-sm font-semibold transition-colors duration-300 cursor-pointer ${
+                        isOpen
+                          ? "text-[#EFA736]"
+                          : "text-white hover:text-[#a88458]"
+                      }`}
+                    >
+                      <span>{category.name}</span>
+                      <ChevronDown
+                        size={16}
+                        className={`shrink-0 transition-transform duration-300 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.ul
+                          initial={
+                            prefersReduced
+                              ? { opacity: 1 }
+                              : { opacity: 0, height: 0 }
+                          }
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={
+                            prefersReduced
+                              ? { opacity: 0 }
+                              : { opacity: 0, height: 0 }
+                          }
+                          transition={{
+                            duration: 0.28,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="overflow-hidden pl-2 pt-1.5 pb-1 space-y-1.5 text-gray-300 text-sm"
+                        >
+                          {category.products.map((product) => (
+                            <li key={product.slug}>
+                              <Link
+                                to={product.path}
+                                className="block py-0.5 hover:text-[#a88458] transition-colors duration-200"
+                              >
+                                {product.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </motion.ul>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
           {/* Services */}
