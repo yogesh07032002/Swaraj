@@ -1,5 +1,6 @@
 import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -24,6 +25,42 @@ import ProductDetailPage from "./components/Products/ProductDetailPage";
 import { ALL_PRODUCTS } from "./data/products";
 
 
+function AppRoutes() {
+  const location = useLocation();
+  const isProductRoute = location.pathname.startsWith("/products/");
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <Routes
+        location={location}
+        key={isProductRoute ? location.pathname : "site"}
+      >
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/office-furniture" element={<OfficeFurniture />} />
+        <Route path="/residential-furniture" element={<Residential />} />
+        <Route path="/commercial-furniture" element={<CommercialInterior />} />
+        <Route path="/design-planning" element={<FurnitureDesign />} />
+        <Route path="/manufacturing" element={<ModernMachinery />} />
+        <Route path="/installation" element={<InstallationServices />} />
+        <Route path="/turnkey-solutions" element={<TurnKey />} />
+        <Route path="/b2b-solutions" element={<B2B />} />
+        <Route path="/b2c-solutions" element={<B2C />} />
+        {ALL_PRODUCTS.map((product) => (
+          <Route
+            key={product.slug}
+            path={product.path}
+            element={<ProductDetailPage product={product} />}
+          />
+        ))}
+      </Routes>
+    </AnimatePresence>
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -33,29 +70,7 @@ function App() {
 
       {/* PAGE CONTENT */}
       <main className="">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/office-furniture" element={<OfficeFurniture />} />
-          <Route path="/residential-furniture" element={<Residential />} />
-          <Route path="/commercial-furniture" element={<CommercialInterior />} />
-          <Route path="/design-planning" element={<FurnitureDesign />} />
-          <Route path="/manufacturing" element={<ModernMachinery />} />
-          <Route path="/installation" element={<InstallationServices />} />
-          <Route path="/turnkey-solutions" element={<TurnKey />} />
-          <Route path="/b2b-solutions" element={<B2B />} />
-          <Route path="/b2c-solutions" element={<B2C />} />
-          {ALL_PRODUCTS.map((product) => (
-            <Route
-              key={product.slug}
-              path={product.path}
-              element={<ProductDetailPage product={product} />}
-            />
-          ))}
-        </Routes>
+        <AppRoutes />
       </main>
 
       <Footer />

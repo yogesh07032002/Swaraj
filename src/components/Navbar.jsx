@@ -669,14 +669,6 @@ const Header = () => {
                         : "pl-6"
                     }`}
                   >
-                    {/* Compact Category Landscape Image (96-104px) */}
-                    <div className="h-[96px] xl:h-[104px] w-full overflow-hidden rounded-md bg-[#f5f0ea] mb-3.5">
-                      <img
-                        src={category.image}
-                        alt={category.imageAlt || category.name}
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/col:scale-[1.04]"
-                      />
-                    </div>
 
                     <h3 className="text-[13px] font-bold uppercase tracking-wider text-[#262525] pb-2.5 mb-2 border-b border-gray-200 flex items-center justify-between">
                       <span>{category.name}</span>
@@ -972,14 +964,7 @@ const Header = () => {
                             catOpen ? "text-[#EFA736]" : "text-white/90"
                           }`}
                         >
-                          <span className="flex items-center gap-3">
-                            <img
-                              src={category.image}
-                              alt=""
-                              className="w-10 h-7 rounded-sm object-cover shrink-0 border border-white/15"
-                            />
-                            <span>{category.name}</span>
-                          </span>
+                          <span>{category.name}</span>
                           <ChevronDown
                             size={16}
                             className={`transition-transform duration-300 shrink-0 ${
