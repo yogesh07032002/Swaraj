@@ -1,9 +1,12 @@
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Building2,
   Lightbulb,
   FileText,
   Image as ImageIcon,
 } from "lucide-react";
+
+const EASE = [0.22, 1, 0.36, 1];
 
 const features = [
   {
@@ -29,6 +32,7 @@ const features = [
 ];
 
 export default function WhyChooseUs() {
+  const prefersReduced = useReducedMotion();
   return (
     <section className="relative bg-white py-10 md:py-20 lg:pt-16 lg:pb-28 overflow-hidden">
       {/* Background Text */}
@@ -83,10 +87,17 @@ export default function WhyChooseUs() {
                   </span>
                 </div>
 
-                <div className="w-full bg-white/20 h-2 rounded-full">
-                  <div
-                    className="bg-[#9b7b53] h-2 rounded-full"
-                    style={{ width: `${value}%` }}
+                <div className="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+                  <motion.div
+                    initial={prefersReduced ? false : { scaleX: 0 }}
+                    whileInView={{ scaleX: value / 100 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{
+                      duration: 0.85,
+                      delay: 0.15 + index * 0.12,
+                      ease: EASE,
+                    }}
+                    className="bg-[#9b7b53] h-2 rounded-full origin-left w-full"
                   />
                 </div>
               </div>

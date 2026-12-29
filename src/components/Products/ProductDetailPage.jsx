@@ -84,17 +84,17 @@ export default function ProductDetailPage({ product }) {
   const showcaseImage = product.showcaseImage || product.bannerImage;
   const showcaseAlt = product.showcaseAlt || product.bannerAlt || product.name;
 
-  // Shared Enquire Now micro-interaction link
+  // Shared Enquire Now micro-interaction button
   const renderEnquireButton = (fullWidthMobile = false) => (
     <motion.div
-      whileHover={prefersReduced ? undefined : { y: -1 }}
+      whileHover={prefersReduced ? undefined : { y: -2 }}
       whileTap={prefersReduced ? undefined : { scale: 0.97 }}
       transition={{ duration: 0.25, ease: EASE }}
       className={fullWidthMobile ? "w-full sm:w-auto" : "inline-block"}
     >
       <Link
         to="/contact"
-        className={`group inline-flex items-center justify-center gap-2.5 bg-[#9c7646] hover:bg-[#262525] text-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wider rounded-sm transition-colors duration-300 ${
+        className={`group inline-flex items-center justify-center gap-2.5 bg-[#9c7646] hover:bg-[#262525] text-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wider rounded-sm shadow-sm hover:shadow-md transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EFA736] focus-visible:ring-offset-2 ${
           fullWidthMobile ? "w-full sm:w-auto" : ""
         }`}
       >
@@ -110,31 +110,31 @@ export default function ProductDetailPage({ product }) {
   return (
     <motion.div
       key={product.slug}
-      initial={prefersReduced ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={prefersReduced ? { opacity: 0 } : { opacity: 0 }}
-      transition={{ duration: 0.28, ease: EASE }}
+      initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+      transition={{ duration: 0.32, ease: EASE }}
       className="bg-white overflow-x-clip"
     >
       {/* =====================================================
-          SECTION 01 – PREMIUM FIXED-IMAGE PRODUCT HERO
-          Navbar heights: mobile/tablet = 64px, desktop (lg) = 144px
-          Balanced spacing below Navbar:
+          SECTION 01 – MAIN PRODUCT SHOWCASE (NO CROPPING)
+          Fixed Navbar heights: mobile/tablet = 64px, desktop = 144px
+          Balanced breathing room below Navbar:
             Mobile  : 64 + 20 = 84px
             Tablet  : 64 + 24 = 88px
             Desktop : 144 + 32 = 176px
       ====================================================== */}
       <section className="bg-[#faf8f5] pt-[84px] sm:pt-[88px] lg:pt-[176px] pb-12 sm:pb-14 lg:pb-16 border-b border-gray-200/70">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:grid lg:grid-cols-[48%_1fr] gap-7 lg:gap-12 xl:gap-14 items-center">
-            {/* LEFT COLUMN: Choreographed Content Reveal */}
+          <div className="flex flex-col lg:grid lg:grid-cols-[46%_1fr] gap-8 lg:gap-12 xl:gap-14 items-center">
+            {/* LEFT COLUMN: Choreographed Entrance */}
             <div className="w-full lg:col-start-1 lg:row-start-1 order-1">
-              {/* 1. Breadcrumb (350-450ms) */}
+              {/* 1. Breadcrumb */}
               <motion.nav
                 aria-label="Breadcrumb"
                 initial={prefersReduced ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.04, ease: EASE }}
+                transition={{ duration: 0.4, delay: 0.05, ease: EASE }}
                 className="flex flex-wrap items-center gap-1.5 text-xs sm:text-[13px] text-gray-500 mb-3.5"
               >
                 <Link
@@ -156,23 +156,23 @@ export default function ProductDetailPage({ product }) {
                 </span>
               </motion.nav>
 
-              {/* 2. Category Label (400-500ms) */}
+              {/* 2. Category Label */}
               <motion.span
-                initial={prefersReduced ? false : { opacity: 0, x: -10 }}
+                initial={prefersReduced ? false : { opacity: 0, x: -12 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.45, delay: 0.12, ease: EASE }}
+                transition={{ duration: 0.45, delay: 0.14, ease: EASE }}
                 className="block text-[#9c7646] uppercase tracking-[2.5px] font-semibold text-[11px] sm:text-xs"
               >
                 {product.categoryName}
               </motion.span>
 
-              {/* 3. Product Heading Mask Reveal (600-800ms) */}
+              {/* 3. Heading Text-Mask Reveal */}
               <div className="overflow-hidden mt-2">
                 <motion.h1
                   initial={prefersReduced ? false : { y: "105%" }}
                   animate={{ y: "0%" }}
-                  transition={{ duration: 0.72, delay: 0.18, ease: EASE }}
-                  className="text-2xl sm:text-3xl lg:text-[2.35rem] xl:text-[2.5rem] font-bold text-[#222] leading-[1.14] tracking-tight"
+                  transition={{ duration: 0.72, delay: 0.22, ease: EASE }}
+                  className="text-2xl sm:text-3xl lg:text-[2.35rem] xl:text-[2.55rem] font-bold text-[#222] leading-[1.15] tracking-tight"
                 >
                   {product.name}
                 </motion.h1>
@@ -182,11 +182,11 @@ export default function ProductDetailPage({ product }) {
               <motion.div
                 initial={prefersReduced ? false : { scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 0.55, delay: 0.3, ease: EASE }}
+                transition={{ duration: 0.55, delay: 0.34, ease: EASE }}
                 className="w-12 h-[2px] bg-[#9c7646] mt-4 origin-left"
               />
 
-              {/* 4 & 5. Desktop Description + CTA */}
+              {/* 4 & 5. Desktop Description + Enquire Now */}
               <div className="hidden lg:block mt-5">
                 <div className="space-y-3.5">
                   {product.paragraphs.map((para, idx) => (
@@ -196,7 +196,7 @@ export default function ProductDetailPage({ product }) {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{
                         duration: 0.58,
-                        delay: 0.34 + idx * 0.11,
+                        delay: 0.38 + idx * 0.11,
                         ease: EASE,
                       }}
                       className="text-gray-600 text-[15px] leading-7"
@@ -209,7 +209,7 @@ export default function ProductDetailPage({ product }) {
                 <motion.div
                   initial={prefersReduced ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.54, ease: EASE }}
+                  transition={{ duration: 0.5, delay: 0.58, ease: EASE }}
                   className="mt-6"
                 >
                   {renderEnquireButton(false)}
@@ -217,37 +217,26 @@ export default function ProductDetailPage({ product }) {
               </div>
             </div>
 
-            {/* RIGHT COLUMN: Cinematic Clip-Path Hero Image Reveal (800-1000ms, completely static afterward) */}
+            {/* RIGHT COLUMN: Single Fixed Uncropped Photograph (object-contain, opacity + subtle y entrance) */}
             <motion.div
               className="w-full lg:col-start-2 lg:row-start-1 order-2"
-              initial={
-                prefersReduced
-                  ? false
-                  : { clipPath: "inset(0 100% 0 0)" }
-              }
-              animate={{ clipPath: "inset(0 0% 0 0)" }}
-              transition={{ duration: 0.9, delay: 0.12, ease: EASE }}
+              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.18, ease: EASE }}
             >
-              <div className="w-full aspect-[16/10] lg:max-h-[380px] overflow-hidden rounded-lg bg-[#ece6dd]">
-                <motion.img
+              <div className="w-full h-[260px] sm:h-[340px] lg:h-[390px] xl:h-[420px] rounded-lg bg-[#f2ede6] border border-[#e6ddd0] flex items-center justify-center p-3 sm:p-4 lg:p-5">
+                <img
                   src={showcaseImage}
                   alt={showcaseAlt}
                   fetchPriority="high"
                   loading="eager"
                   decoding="async"
-                  initial={
-                    prefersReduced
-                      ? false
-                      : { scale: 1.06, opacity: 0.6 }
-                  }
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.95, delay: 0.12, ease: EASE }}
-                  className="w-full h-full object-cover object-center"
+                  className="max-w-full max-h-full w-auto h-auto object-contain object-center rounded-sm"
                 />
               </div>
             </motion.div>
 
-            {/* MOBILE: Description + CTA stacked below hero image */}
+            {/* MOBILE: Description + CTA stacked below photograph */}
             <div className="w-full lg:hidden order-3">
               <div className="space-y-3">
                 {product.paragraphs.map((para, idx) => (
@@ -257,7 +246,7 @@ export default function ProductDetailPage({ product }) {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
                       duration: 0.5,
-                      delay: 0.25 + idx * 0.08,
+                      delay: 0.28 + idx * 0.08,
                       ease: EASE,
                     }}
                     className="text-gray-600 text-sm sm:text-[15px] leading-7"
@@ -270,7 +259,7 @@ export default function ProductDetailPage({ product }) {
               <motion.div
                 initial={prefersReduced ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.42, ease: EASE }}
+                transition={{ duration: 0.45, delay: 0.44, ease: EASE }}
                 className="mt-5"
               >
                 {renderEnquireButton(true)}
@@ -281,12 +270,12 @@ export default function ProductDetailPage({ product }) {
       </section>
 
       {/* =====================================================
-          SECTION 02 – EXPLORE THE COLLECTION (4×2 / 3 / 2 GRID)
+          SECTION 02 – EXPLORE THE COLLECTION (4×2 / 3 / 2, ZERO CROPPING)
       ====================================================== */}
       {gallery.length > 0 && (
         <section className="py-12 sm:py-14 lg:py-16 bg-white">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-            {/* Heading Mask Reveal (triggers once on scroll) */}
+            {/* Heading Mask Reveal */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0 }}
               whileInView={{ opacity: 1 }}
@@ -314,45 +303,34 @@ export default function ProductDetailPage({ product }) {
               />
             </motion.div>
 
-            {/* Staggered Scroll-Triggered Catalogue Grid */}
+            {/* Consistent-frame Uncropped Catalogue Grid (object-contain, NO image zoom!) */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
               {gallery.map((img, idx) => (
                 <motion.button
                   key={`${product.slug}-g-${idx}`}
                   type="button"
                   onClick={() => handleLightboxOpen(idx)}
-                  aria-label={`View larger photograph: ${img.alt}`}
-                  initial={
-                    prefersReduced
-                      ? false
-                      : {
-                          opacity: 0,
-                          y: 18,
-                          clipPath: "inset(10% 0 0 0)",
-                        }
-                  }
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                    clipPath: "inset(0% 0 0 0)",
-                  }}
+                  aria-label={`View full photograph: ${img.alt}`}
+                  initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{
-                    duration: 0.62,
-                    delay: Math.min(idx * 0.09, 0.63),
+                    duration: 0.58,
+                    delay: Math.min(idx * 0.085, 0.6),
                     ease: EASE,
                   }}
-                  className="group relative aspect-[4/3] lg:max-h-[220px] w-full overflow-hidden rounded-md bg-[#f5f0ea] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EFA736]"
+                  className="group relative aspect-[4/3] w-full rounded-md bg-[#f5f0ea] flex items-center justify-center p-2 sm:p-2.5 cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:bg-[#eee7dc] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EFA736]"
                 >
                   <img
                     src={img.src}
                     alt={img.alt}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.045]"
+                    className="max-w-full max-h-full w-auto h-auto object-contain object-center rounded-sm"
                   />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/26 transition-colors duration-300 flex items-center justify-center">
-                    <span className="w-10 h-10 rounded-full bg-white/92 text-[#222] flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-out">
+                  {/* Minimal hover overlay & expand icon (zero cropping!) */}
+                  <div className="absolute inset-0 rounded-md bg-black/0 group-hover:bg-black/14 transition-colors duration-300 flex items-center justify-center pointer-events-none">
+                    <span className="w-10 h-10 rounded-full bg-white/95 text-[#222] shadow-md flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-out">
                       <Maximize2 size={16} />
                     </span>
                   </div>
@@ -387,14 +365,14 @@ export default function ProductDetailPage({ product }) {
             </div>
 
             <motion.div
-              whileHover={prefersReduced ? undefined : { y: -1 }}
+              whileHover={prefersReduced ? undefined : { y: -2 }}
               whileTap={prefersReduced ? undefined : { scale: 0.97 }}
               transition={{ duration: 0.25, ease: EASE }}
               className="w-full sm:w-auto shrink-0"
             >
               <Link
                 to="/contact"
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#EFA736] hover:bg-white text-white hover:text-[#262525] px-8 py-3.5 text-sm font-semibold uppercase tracking-wider rounded-sm transition-colors duration-300 whitespace-nowrap"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#EFA736] hover:bg-white text-white hover:text-[#262525] px-8 py-3.5 text-sm font-semibold uppercase tracking-wider rounded-sm transition-colors duration-300 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#262525]"
               >
                 <span>Enquire Now</span>
                 <ArrowRight
@@ -407,7 +385,7 @@ export default function ProductDetailPage({ product }) {
         </div>
       </section>
 
-      {/* Premium Full-Screen Lightbox */}
+      {/* Full-Screen Uncropped Lightbox */}
       <ProductLightbox
         images={gallery}
         activeIndex={lightboxIndex}

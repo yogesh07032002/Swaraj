@@ -1,6 +1,8 @@
-import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Sofa, Briefcase, Home } from "lucide-react";
 import { Link } from "react-router-dom";
+
+const EASE = [0.22, 1, 0.36, 1];
 
 const services = [
   {
@@ -21,6 +23,7 @@ const services = [
 ];
 
 export default function ServicesHome() {
+  const prefersReduced = useReducedMotion();
   return (
     <section className="bg-[#faf8f5] py-16 lg:py-28">
 
@@ -99,32 +102,42 @@ export default function ServicesHome() {
 
           {services.map((item, index) => (
 
-            <div
+            <motion.div
               key={index}
-              data-aos="fade-up"
-              data-aos-delay={index * 200}
+              initial={prefersReduced ? false : { opacity: 0, y: 26 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.62,
+                delay: index * 0.12,
+                ease: EASE,
+              }}
               className="
+                group
                 bg-white
                 border border-gray-200
                 text-center
                 p-8 lg:p-10
                 shadow-xl
-                hover:-translate-y-3
-                transition duration-300
+                hover:shadow-2xl
+                hover:-translate-y-2
+                transition-all duration-300
               "
             >
 
               {/* Icon */}
               <div
-                data-aos="zoom-in"
-                data-aos-delay={index * 200 + 100}
                 className="
                   w-20 h-20
                   lg:w-24 lg:h-24
                   border border-gray-200
+                  group-hover:border-[#9b7b53]
+                  group-hover:bg-[#9b7b53]
+                  group-hover:text-white
                   flex items-center justify-center
                   mx-auto
                   text-[#9b7b53]
+                  transition-colors duration-300
                 "
               >
                 {item.icon}
@@ -140,7 +153,7 @@ export default function ServicesHome() {
                 {item.desc}
               </p>
 
-            </div>
+            </motion.div>
 
           ))}
 

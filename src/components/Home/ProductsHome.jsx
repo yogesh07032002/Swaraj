@@ -188,15 +188,15 @@ export default function ProductsHome() {
                   >
                     <Link
                       to={product.path}
-                      className="group flex flex-col h-full bg-white rounded-lg overflow-hidden border border-gray-200 hover:border-[#9c7646] shadow-xs hover:shadow-lg transition-all duration-300"
+                      className="group flex flex-col h-full bg-white rounded-lg overflow-hidden border border-gray-200 hover:border-[#9c7646] shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
                     >
-                      <div className="aspect-[4/3] w-full overflow-hidden bg-[#ece6dd]">
+                      <div className="aspect-[4/3] w-full bg-[#f5f0ea] flex items-center justify-center p-2">
                         <img
-                          src={product.bannerImage}
-                          alt={product.bannerAlt || product.name}
+                          src={product.showcaseImage || product.bannerImage}
+                          alt={product.showcaseAlt || product.bannerAlt || product.name}
                           loading="lazy"
                           decoding="async"
-                          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                          className="max-w-full max-h-full w-auto h-auto object-contain object-center rounded-sm"
                         />
                       </div>
                       <div className="p-3.5 sm:p-4 flex items-center justify-between gap-2 flex-1">

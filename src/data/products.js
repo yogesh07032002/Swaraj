@@ -8,7 +8,7 @@ export const PRODUCT_CATEGORIES = [
     "id": "office-workstation",
     "name": "Office Workstation",
     "description": "Functional workstation solutions planned around your space, team and everyday workflow.",
-    "image": "/curve.png",
+    "image": "/curve1.png",
     "imageAlt": "White and yellow modular linear office workstation grid",
     "products": [
       {
@@ -20,9 +20,9 @@ export const PRODUCT_CATEGORIES = [
         "categoryName": "Office Workstation",
         "metaTitle": "Curvy Lenier System | Office Workstations | Swaraj Interior",
         "metaDescription": "Explore Curvy Lenier Workstation Systems planned by Swaraj Interior for flexible curved layouts, team collaboration and organized workspaces in Pune.",
-        "showcaseImage": "/curve.png",
+        "showcaseImage": "/curve2.png",
         "showcaseAlt": "Open-plan modular office workstation rows with collaborative layout",
-        "bannerImage": "/curve1.png",
+        "bannerImage": "/curve3.png",
         "bannerAlt": "Open-plan modular office workstation rows with collaborative layout",
         "paragraphs": [
           "Our Curvy Lenier Workstation Systems are designed to bring flexibility and a distinctive visual flow to modern office environments. Curved layouts help define individual workspaces while encouraging interaction between team members across open floors.",
@@ -30,35 +30,35 @@ export const PRODUCT_CATEGORIES = [
         ],
         "gallery": [
           {
-  "src": "/curve1.png",
+  "src": "/curve4.png",
   "alt": "Modern coworking space with shared wooden collaborative work tables"
 },
 {
-  "src": "/curve2.png",
+  "src": "/curve5.png",
   "alt": "Professional office workspace featuring ergonomic chairs and spacious desks"
 },
 {
-  "src": "/curve3.png",
+  "src": "/curve6.png",
   "alt": "Contemporary office interior with organized employee workstations"
 },
 {
-  "src": "/curve4.png",
+  "src": "/curve7.png",
   "alt": "Minimalist corporate workspace with comfortable seating and desk arrangements"
 },
 {
-  "src": "/curve5.png",
+  "src": "/curve8.png",
   "alt": "Modern business office with collaborative team working area"
 },
 {
-  "src": "/curve6.png",
+  "src": "/curve9.png",
   "alt": "Premium coworking office with stylish furniture and professional interiors"
 },
 {
-  "src": "/curve7.png",
+  "src": "/curve10.png",
   "alt": "Open plan office space with multiple workstations and ergonomic chairs"
 },
 {
-  "src": "/curve8.png",
+  "src": "/curve11.png",
   "alt": "Well-designed corporate workspace with modern desks and natural lighting"
 }
           
@@ -111,9 +111,10 @@ export const PRODUCT_CATEGORIES = [
             "alt": "Window-side linear office workstation row with chairs"
           },
           {
-            "src": "/l8.png",
+            "src": "/l10.png",
             "alt": "Window-side linear office workstation row with chairs"
-          }
+          },
+          
         ]
       },
       {
@@ -281,7 +282,7 @@ export const PRODUCT_CATEGORIES = [
         "categoryName": "Office Workstation",
         "metaTitle": "Reception Tables | Office Front Desk Furniture | Swaraj Interior",
         "metaDescription": "Custom reception tables and front-desk counters crafted for offices, clinics and commercial lobbies by Swaraj Interior in Pune.",
-        "showcaseImage": "/rec.jpg",
+        "showcaseImage": "/rec.png",
         "showcaseAlt": "Modern wooden slatted reception desk counter for office lobby",
         "bannerImage": "/rec1.png",
         "bannerAlt": "Modern wooden slatted reception desk counter for office lobby",
@@ -499,9 +500,9 @@ export const PRODUCT_CATEGORIES = [
         "categoryName": "Office Chairs",
         "metaTitle": "Netted/Meshed Chairs | Breathable Office Seating | Swaraj Interior",
         "metaDescription": "Breathable netted and meshed office chairs for modern workstations and everyday working comfort by Swaraj Interior in Pune.",
-        "showcaseImage": "/n1.jpg",
+        "showcaseImage": "/n1.png",
         "showcaseAlt": "Black ergonomic mesh office chair positioned at modern desk",
-        "bannerImage": "/n2.jpg",
+        "bannerImage": "/n2.png",
         "bannerAlt": "Black ergonomic mesh office chair positioned at modern desk",
         "paragraphs": [
           "Netted and Meshed Chairs provide airy backrest support tailored for everyday desk work across open offices, collaborative bays and meeting spaces. Their lightweight profile keeps busy workstation rows looking neat, open and contemporary.",
@@ -509,35 +510,35 @@ export const PRODUCT_CATEGORIES = [
         ],
         "gallery": [
           {
-            "src": "/n3.jpg",
+            "src": "/n3.png",
             "alt": "Close-up of breathable black mesh backrest and armrests"
           },
           {
-            "src": "/n4.jpg",
+            "src": "/n4.png",
             "alt": "Black mesh office chairs arranged around oval meeting table"
           },
           {
-            "src": "/n5.jpg",
+            "src": "/n5.png",
             "alt": "Contoured black mesh swivel chair rear frame view"
           },
           {
-            "src": "/n6.jpg",
+            "src": "/n6.png",
             "alt": "Adjustable black mesh ergonomic swivel chair"
           },
           {
-            "src": "/n7.jpg",
+            "src": "/n7.png",
             "alt": "Gray mesh ergonomic office chair in workspace setting"
           },
           {
-            "src": "/n8.jpg",
+            "src": "/n8.png",
             "alt": "Gray mesh ergonomic office chair in workspace setting"
           },
           {
-            "src": "/n9.jpg",
+            "src": "/n9.png",
             "alt": "Gray mesh ergonomic office chair in workspace setting"
           },
           {
-            "src": "/n10.jpg",
+            "src": "/n10.png",
             "alt": "Gray mesh ergonomic office chair in workspace setting"
           }
         ]
@@ -759,9 +760,9 @@ export const PRODUCT_CATEGORIES = [
         "categoryName": "Office Chairs",
         "metaTitle": "Office Sofas | Reception & Lounge Seating | Swaraj Interior",
         "metaDescription": "Office sofas for reception lounges, waiting areas, executive cabins and informal meeting spaces by Swaraj Interior in Pune.",
-        "showcaseImage": "/of1.jpg",
+        "showcaseImage": "/of1.png",
         "showcaseAlt": "Bright commercial lobby waiting area with white lounge sofas",
-        "bannerImage": "/of2.jpg",
+        "bannerImage": "/of2.png",
         "bannerAlt": "Bright commercial lobby waiting area with white lounge sofas",
         "paragraphs": [
           "Office Sofas bring warmth and ease to reception lounges, executive cabins, waiting areas and informal breakout corners. Clean silhouettes and supportive seating invite relaxed conversations with visiting clients, guests and team members.",
@@ -769,35 +770,35 @@ export const PRODUCT_CATEGORIES = [
         ],
         "gallery": [
           {
-            "src": "/of3.jpg",
+            "src": "/of3.png",
             "alt": "Professional waiting lounge furnished with cushioned sofas and armchairs"
           },
           {
-            "src": "/of4.jpg",
+            "src": "/of4.png",
             "alt": "Classic reception lounge seating arrangement for executive waiting areas"
           },
           {
-            "src": "/of5.jpg",
+            "src": "/of5.png",
             "alt": "Commercial office lounge area with warm upholstered seating"
           },
           {
-            "src": "/of6.jpg",
+            "src": "/of6.png",
             "alt": "Spacious multi-level commercial lobby waiting sofa lounge"
           },
           {
-            "src": "/of7.jpg",
+            "src": "/of7.png",
             "alt": "Spacious multi-level commercial lobby waiting sofa lounge"
           },
           {
-            "src": "/of8.jpg",
+            "src": "/of8.png",
             "alt": "Spacious multi-level commercial lobby waiting sofa lounge"
           },
           {
-            "src": "/of9.jpg",
+            "src": "/of9.png",
             "alt": "Spacious multi-level commercial lobby waiting sofa lounge"
           },
           {
-            "src": "/of10.jpg",
+            "src": "/of10.png",
             "alt": "Spacious multi-level commercial lobby waiting sofa lounge"
           }
         ]
@@ -808,7 +809,7 @@ export const PRODUCT_CATEGORIES = [
     "id": "office-cabins",
     "name": "Office Cabins",
     "description": "Thoughtfully planned partitions and furniture solutions for organized professional spaces.",
-    "image": "/gp1.jpg",
+    "image": "/gp1.png",
     "imageAlt": "Modern glass-partitioned conference room in corporate office",
     "products": [
       {
@@ -820,9 +821,9 @@ export const PRODUCT_CATEGORIES = [
         "categoryName": "Office Cabins",
         "metaTitle": "Gypsum Partitions | Office Cabin Walls | Swaraj Interior",
         "metaDescription": "Clean gypsum partition walls for dividing office spaces, private cabins and corridors by Swaraj Interior in Pune.",
-        "showcaseImage": "/gp2.jpg",
+        "showcaseImage": "/gp1.png",
         "showcaseAlt": "Clean white gypsum office corridor walls with framed cabin doors",
-        "bannerImage": "/gp3.jpg",
+        "bannerImage": "/gp3.png",
         "bannerAlt": "Clean white gypsum office corridor walls with framed cabin doors",
         "paragraphs": [
           "Gypsum Partitions offer a practical way to divide larger office floors into private cabins, meeting rooms and corridors without altering primary building walls. Smooth finished surfaces integrate cleanly with paint, lighting and wall-mounted storage.",
@@ -830,35 +831,35 @@ export const PRODUCT_CATEGORIES = [
         ],
         "gallery": [
           {
-            "src": "/gp4.jpg",
+            "src": "/gp4.png",
             "alt": "Minimalist smooth white interior partition walls and doorway"
           },
           {
-            "src": "/gp5.jpg",
+            "src": "/gp5.png",
             "alt": "Enclosed white office cabin room with clean painted partition finish"
           },
           {
-            "src": "/gp6.jpg",
+            "src": "/gp6.png",
             "alt": "Enclosed white office cabin room with clean painted partition finish"
           },
           {
-            "src": "/gp7.jpg",
+            "src": "/gp7.png",
             "alt": "Enclosed white office cabin room with clean painted partition finish"
           },
           {
-            "src": "/gp8.jpg",
+            "src": "/gp8.png",
             "alt": "Enclosed white office cabin room with clean painted partition finish"
           },
           {
-            "src": "/gp9.jpg",
+            "src": "/gp9.png",
             "alt": "Enclosed white office cabin room with clean painted partition finish"
           },
           {
-            "src": "/gp10.jpg",
+            "src": "/gp10.png",
             "alt": "Enclosed white office cabin room with clean painted partition finish"
           },
           {
-            "src": "/gp11.jpg",
+            "src": "/gp3.png",
             "alt": "Enclosed white office cabin room with clean painted partition finish"
           }
         ]
@@ -872,9 +873,9 @@ export const PRODUCT_CATEGORIES = [
         "categoryName": "Office Cabins",
         "metaTitle": "Glass Partition | Modern Office Cabins | Swaraj Interior",
         "metaDescription": "Modern glass partition systems that create private cabins and meeting rooms while keeping offices bright and open by Swaraj Interior in Pune.",
-        "showcaseImage": "/g1.jpg",
+        "showcaseImage": "/gp2.png",
         "showcaseAlt": "Modern glass-partitioned conference room in corporate office",
-        "bannerImage": "/g2.jpg",
+        "bannerImage": "/gp2.png",
         "bannerAlt": "Modern glass-partitioned conference room in corporate office",
         "paragraphs": [
           "Glass Partitions define private cabins, boardrooms and meeting rooms while letting natural light travel freely across the office floor. Their transparent profile maintains a clear sense of openness and visual connection between teams.",
@@ -882,35 +883,35 @@ export const PRODUCT_CATEGORIES = [
         ],
         "gallery": [
           {
-            "src": "/g3.jpg",
+            "src": "/gp3.png",
             "alt": "Contemporary office cabin with black-framed glass partition wall"
           },
           {
-            "src": "/g4.jpg",
+            "src": "/gp4.png",
             "alt": "Office cabin combining frosted glass panels and wooden framing"
           },
           {
-            "src": "/g5.jpg",
+            "src": "/gp5.png",
             "alt": "Glass partition entry door opening to wooden conference table"
           },
           {
-            "src": "/g6.jpg",
+            "src": "/gp6.png",
             "alt": "Glass-walled modern meeting room with minimal framing"
           },
           {
-            "src": "/g7.jpg",
+            "src": "/gp7.png",
             "alt": "Glass-walled modern meeting room with minimal framing"
           },
           {
-            "src": "/g8.jpg",
+            "src": "/gp8.png",
             "alt": "Glass-walled modern meeting room with minimal framing"
           },
           {
-            "src": "/g9.jpg",
+            "src": "/gp9.png",
             "alt": "Glass-walled modern meeting room with minimal framing"
           },
           {
-            "src": "/g10.jpg",
+            "src": "/gp10.png",
             "alt": "Glass-walled modern meeting room with minimal framing"
           }
         ]
@@ -924,9 +925,9 @@ export const PRODUCT_CATEGORIES = [
         "categoryName": "Office Cabins",
         "metaTitle": "Wooden Partition | Warm Office Dividers | Swaraj Interior",
         "metaDescription": "Wooden partition walls and slatted dividers that add warmth, separation and design coordination to offices by Swaraj Interior in Pune.",
-        "showcaseImage": "/w1.jpeg",
+        "showcaseImage": "/gp6.png",
         "showcaseAlt": "Vertical wooden slat partition wall in modern interior space",
-        "bannerImage": "/w2.jpg",
+        "bannerImage": "/gp2.png",
         "bannerAlt": "Vertical wooden slat partition wall in modern interior space",
         "paragraphs": [
           "Wooden Partitions introduce natural warmth and visual texture while separating cabins, lounges, corridors and reception zones. Slatted or paneled arrangements add subtle privacy without making compact commercial interiors feel heavy or closed in.",
@@ -934,35 +935,35 @@ export const PRODUCT_CATEGORIES = [
         ],
         "gallery": [
           {
-            "src": "/w3.jpg",
+            "src": "/gp3.png",
             "alt": "Warm slatted timber interior partition detailing"
           },
           {
-            "src": "/w4.jpeg",
+            "src": "/gp4.png",
             "alt": "Clean horizontal wooden interior wall paneling"
           },
           {
-            "src": "/w5.jpg",
+            "src": "/gp5.png",
             "alt": "Slim vertical wood slat room divider separating workspace area"
           },
           {
-            "src": "/w6.avif",
+            "src": "/gp6.png",
             "alt": "Full-height wooden slat divider inside modern interior"
           },
           {
-            "src": "/w7.jpg",
+            "src": "/gp7.png",
             "alt": "Full-height wooden slat divider inside modern interior"
           },
           {
-            "src": "/w8.jpg",
+            "src": "/gp8.png",
             "alt": "Full-height wooden slat divider inside modern interior"
           },
           {
-            "src": "/w9.avif",
+            "src": "/gp9.png",
             "alt": "Full-height wooden slat divider inside modern interior"
           },
           {
-            "src": "/w10.jpg",
+            "src": "/gp10.png",
             "alt": "Full-height wooden slat divider inside modern interior"
           }
         ]
