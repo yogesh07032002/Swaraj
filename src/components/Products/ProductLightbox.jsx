@@ -82,7 +82,7 @@ export default function ProductLightbox({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: prefersReduced ? 0.1 : 0.3, ease: EASE }}
-          className="fixed inset-0 z-[100] bg-black/94 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 md:p-10"
+          className="fixed inset-0 z-[100] bg-black/94 backdrop-blur-sm flex items-center justify-center px-4 py-16 sm:px-16 sm:py-16 md:px-20"
           onClick={onClose}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
@@ -143,35 +143,37 @@ export default function ProductLightbox({
             </button>
           )}
 
-          {/* Animated Photograph */}
+          {/* Animated Uncropped Photograph */}
           <div
-            className="relative max-w-5xl w-full flex flex-col items-center justify-center"
+            className="relative w-full h-full max-w-6xl flex flex-col items-center justify-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.img
-                key={current.src}
-                src={current.src}
-                alt={current.alt}
-                initial={{
-                  opacity: 0,
-                  x: slideOffset,
-                  scale: prefersReduced ? 1 : 0.96,
-                }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{
-                  opacity: 0,
-                  x: -slideOffset,
-                  scale: prefersReduced ? 1 : 0.97,
-                }}
-                transition={{
-                  duration: prefersReduced ? 0.1 : 0.36,
-                  ease: EASE,
-                }}
-                className="max-h-[78vh] w-auto max-w-full object-contain rounded-md shadow-2xl select-none"
-                draggable={false}
-              />
-            </AnimatePresence>
+            <div className="w-full flex items-center justify-center min-h-0 flex-1">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img
+                  key={current.src}
+                  src={current.src}
+                  alt={current.alt}
+                  initial={{
+                    opacity: 0,
+                    x: slideOffset,
+                    scale: prefersReduced ? 1 : 0.97,
+                  }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{
+                    opacity: 0,
+                    x: -slideOffset,
+                    scale: prefersReduced ? 1 : 0.97,
+                  }}
+                  transition={{
+                    duration: prefersReduced ? 0.1 : 0.34,
+                    ease: EASE,
+                  }}
+                  className="max-h-[calc(100svh-160px)] sm:max-h-[calc(100svh-140px)] max-w-full w-auto h-auto object-contain object-center rounded-md select-none"
+                  draggable={false}
+                />
+              </AnimatePresence>
+            </div>
 
             {/* Mobile Controls */}
             {images.length > 1 && (

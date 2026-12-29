@@ -1,7 +1,11 @@
+import { motion, useReducedMotion } from "framer-motion";
 import { Play } from "lucide-react";
 import { Link } from "react-router-dom";
 
+const EASE = [0.22, 1, 0.36, 1];
+
 export default function ProjectCTA() {
+  const prefersReduced = useReducedMotion();
   return (
     <section
       className="bg-white py-16 sm:py-20 lg:py-24 overflow-hidden"
@@ -40,14 +44,22 @@ export default function ProjectCTA() {
         </p>
 
         {/* Button */}
-        <div data-aos="zoom-in" data-aos-delay="450">
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55, delay: 0.15, ease: EASE }}
+          whileHover={prefersReduced ? undefined : { y: -2 }}
+          whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+          className="inline-block"
+        >
           <Link
             to="/contact"
-            className="inline-block mt-8 bg-[#a88458] hover:bg-black duration-300 text-white px-8 sm:px-10 py-3 sm:py-4 font-semibold"
+            className="inline-block mt-8 bg-[#a88458] hover:bg-black duration-300 text-white px-8 sm:px-10 py-3 sm:py-4 font-semibold transition-colors"
           >
             Start Project
           </Link>
-        </div>
+        </motion.div>
 
         {/* Image */}
         <div

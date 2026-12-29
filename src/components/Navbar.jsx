@@ -355,7 +355,11 @@ const Header = () => {
             >
               Home
               {isActive("/") && (
-                <span className="absolute left-0 right-0 -bottom-1 h-[2px] bg-[#EFA736]" />
+                <motion.span
+                  layoutId="nav-active-underline"
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute left-0 right-0 -bottom-1 h-[2px] bg-[#EFA736]"
+                />
               )}
             </Link>
           </li>
@@ -370,7 +374,11 @@ const Header = () => {
             >
               About
               {isActive("/about") && (
-                <span className="absolute left-0 right-0 -bottom-1 h-[2px] bg-[#EFA736]" />
+                <motion.span
+                  layoutId="nav-active-underline"
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute left-0 right-0 -bottom-1 h-[2px] bg-[#EFA736]"
+                />
               )}
             </Link>
           </li>
@@ -392,7 +400,11 @@ const Header = () => {
                 className="transition-transform duration-300 group-hover:rotate-180"
               />
               {isServiceActive() && (
-                <span className="absolute left-0 right-4 -bottom-1 h-[2px] bg-[#EFA736]" />
+                <motion.span
+                  layoutId="nav-active-underline"
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute left-0 right-4 -bottom-1 h-[2px] bg-[#EFA736]"
+                />
               )}
             </Link>
 
@@ -550,7 +562,11 @@ const Header = () => {
                 }`}
               />
               {isProductsActive() && (
-                <span className="absolute left-0 right-4 -bottom-1 h-[2px] bg-[#EFA736]" />
+                <motion.span
+                  layoutId="nav-active-underline"
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute left-0 right-4 -bottom-1 h-[2px] bg-[#EFA736]"
+                />
               )}
             </button>
           </li>
@@ -565,7 +581,11 @@ const Header = () => {
             >
               Gallery
               {isActive("/gallery") && (
-                <span className="absolute left-0 right-0 -bottom-1 h-[2px] bg-[#EFA736]" />
+                <motion.span
+                  layoutId="nav-active-underline"
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute left-0 right-0 -bottom-1 h-[2px] bg-[#EFA736]"
+                />
               )}
             </Link>
           </li>
@@ -580,7 +600,11 @@ const Header = () => {
             >
               Contact
               {isActive("/contact") && (
-                <span className="absolute left-0 right-0 -bottom-1 h-[2px] bg-[#EFA736]" />
+                <motion.span
+                  layoutId="nav-active-underline"
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute left-0 right-0 -bottom-1 h-[2px] bg-[#EFA736]"
+                />
               )}
             </Link>
           </li>
@@ -678,15 +702,29 @@ const Header = () => {
                     </h3>
 
                     <ul className="space-y-0.5">
-                      {category.products.map((product) => {
+                      {category.products.map((product, itemIdx) => {
                         const active = isActive(product.path);
                         return (
-                          <li key={product.slug}>
+                          <motion.li
+                            key={product.slug}
+                            initial={
+                              prefersReduced ? false : { opacity: 0, x: -6 }
+                            }
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{
+                              duration: 0.24,
+                              delay: Math.min(
+                                colIdx * 0.045 + itemIdx * 0.022,
+                                0.3
+                              ),
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                          >
                             <Link
                               role="menuitem"
                               to={product.path}
                               onClick={() => setProductsOpen(false)}
-                              className={`group/item flex items-center justify-between gap-2 px-2.5 py-1.5 text-[13.5px] font-medium normal-case tracking-normal rounded-sm transition-all duration-200 ${
+                              className={`group/item flex items-center justify-between gap-2 px-2.5 py-1.5 text-[13.5px] font-medium normal-case tracking-normal rounded-sm transition-all duration-250 ${
                                 active
                                   ? "bg-[#EFA736] text-white"
                                   : "text-[#333] hover:bg-[#f8f4ef] hover:text-[#9c7646] hover:translate-x-1"
@@ -695,14 +733,14 @@ const Header = () => {
                               <span className="truncate">{product.name}</span>
                               <ArrowRight
                                 size={13}
-                                className={`shrink-0 transition-all duration-200 ${
+                                className={`shrink-0 transition-all duration-250 ${
                                   active
                                     ? "opacity-100 text-white"
                                     : "opacity-0 -translate-x-1 text-[#9c7646] group-hover/item:opacity-100 group-hover/item:translate-x-0"
                                 }`}
                               />
                             </Link>
-                          </li>
+                          </motion.li>
                         );
                       })}
                     </ul>
