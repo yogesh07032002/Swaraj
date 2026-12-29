@@ -33,13 +33,13 @@ export default function Footer() {
           <div className="flex items-center gap-4 text-center lg:text-left">
             <img
               src="/logo.png"
-              alt="Swaraj Interior"
+              alt="Swaraj group of Industries"
               className="w-14 h-14 sm:w-16 sm:h-16 object-contain"
             />
 
             <div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold">
-                Swaraj Interior
+                Swaraj group of Industries
               </h2>
 
               <p className="text-gray-300 text-sm sm:text-base mt-1">
@@ -377,7 +377,7 @@ export default function Footer() {
         {/* ================= COPYRIGHT ================= */}
         <div className="flex flex-col lg:flex-row justify-between items-center gap-4 text-center">
           <p className="text-gray-300 text-sm">
-            © {new Date().getFullYear()} Swaraj Interior. All Rights Reserved.
+            © {new Date().getFullYear()} Swaraj group of Industries. All Rights Reserved.
           </p>
 
           <p className="text-gray-300 text-sm">
